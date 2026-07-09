@@ -1,0 +1,86 @@
+{
+  "name": "parallel-stacks",
+  "displayName": "Parallel Stacks",
+  "description": "Visualize parallel call stacks across threads, similar to Visual Studio's Parallel Stacks window.",
+  "version": "0.1.0",
+  "publisher": "parallel-stacks",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Visualization"
+  ],
+  "keywords": [
+    "debug",
+    "parallel",
+    "threads",
+    "stack",
+    "concurrency",
+    "visualizer"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onDebug"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "parallelStacks.show",
+        "title": "Parallel Stacks: Show",
+        "icon": "$(list-tree)",
+        "category": "Debug"
+      },
+      {
+        "command": "parallelStacks.refresh",
+        "title": "Parallel Stacks: Refresh",
+        "icon": "$(refresh)",
+        "category": "Debug"
+      }
+    ],
+    "menus": {
+      "debug/toolBar": [
+        {
+          "command": "parallelStacks.show",
+          "group": "navigation@100",
+          "when": "inDebugMode"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "parallelStacks.show"
+        },
+        {
+          "command": "parallelStacks.refresh",
+          "when": "parallelStacks.active"
+        }
+      ]
+    },
+    "viewsWelcome": [],
+    "keybindings": [
+      {
+        "command": "parallelStacks.show",
+        "key": "ctrl+shift+p ctrl+shift+s",
+        "mac": "cmd+shift+p cmd+shift+s"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile",
+    "lint": "echo 'No lint configured'"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/parallel-stacks"
+  },
+  "license": "MIT"
+}
