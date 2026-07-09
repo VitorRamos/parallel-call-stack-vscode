@@ -1,6 +1,5 @@
 .vscode/**
 .vscode-test/**
-out/test/**
 src/**
 .gitignore
 .yarnrc
@@ -9,3 +8,14 @@ vsc-extension-quickstart.md
 **/*.ts
 **/.eslintrc.json
 node_modules/**
+tsconfig.json
+package-lock.json
+.git/**
+.github/**
+parallel-stacks-cpp/**
+**/*.md
+!README.md
+!CHANGELOG.md
+!LICENSE
+media/icon-256.png
+media/banner.png

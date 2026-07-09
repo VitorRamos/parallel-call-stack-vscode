@@ -3,3 +3,8 @@ node_modules/
 .vscode-test/
 *.vsix
 .DS_Store
+*.log
+
+# Local example apps / build trees (not part of the extension package)
+parallel-stacks-cpp/
+**/build/

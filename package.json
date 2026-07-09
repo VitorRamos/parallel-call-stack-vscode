@@ -1,26 +1,35 @@
 {
   "name": "parallel-stacks",
   "displayName": "Parallel Stacks",
-  "description": "Visualize parallel call stacks across threads, similar to Visual Studio's Parallel Stacks window.",
+  "description": "Visualize parallel call stacks across threads — a Visual Studio–style Parallel Stacks window for VS Code.",
   "version": "0.1.0",
-  "publisher": "parallel-stacks",
+  "publisher": "vitorramos",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#1a1e2a",
+    "theme": "dark"
+  },
   "engines": {
     "vscode": "^1.80.0"
   },
   "categories": [
     "Debuggers",
-    "Visualization"
+    "Visualization",
+    "Other"
   ],
   "keywords": [
     "debug",
+    "debugger",
     "parallel",
     "threads",
+    "call stack",
     "stack",
     "concurrency",
-    "visualizer"
+    "visualizer",
+    "multithreading",
+    "dap"
   ],
   "activationEvents": [
-    "onStartupFinished",
     "onDebug"
   ],
   "main": "./out/extension.js",
@@ -28,15 +37,15 @@
     "commands": [
       {
         "command": "parallelStacks.show",
-        "title": "Parallel Stacks: Show",
+        "title": "Show Parallel Stacks",
         "icon": "$(list-tree)",
-        "category": "Debug"
+        "category": "Parallel Stacks"
       },
       {
         "command": "parallelStacks.refresh",
-        "title": "Parallel Stacks: Refresh",
+        "title": "Refresh",
         "icon": "$(refresh)",
-        "category": "Debug"
+        "category": "Parallel Stacks"
       }
     ],
     "menus": {
@@ -57,12 +66,12 @@
         }
       ]
     },
-    "viewsWelcome": [],
     "keybindings": [
       {
         "command": "parallelStacks.show",
-        "key": "ctrl+shift+p ctrl+shift+s",
-        "mac": "cmd+shift+p cmd+shift+s"
+        "key": "ctrl+alt+s",
+        "mac": "cmd+alt+s",
+        "when": "inDebugMode"
       }
     ]
   },
@@ -70,17 +79,23 @@
     "vscode:prepublish": "npm run compile",
     "compile": "tsc -p ./",
     "watch": "tsc -watch -p ./",
-    "pretest": "npm run compile",
+    "package": "vsce package",
+    "publish": "vsce publish",
     "lint": "echo 'No lint configured'"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
     "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^3.0.0",
     "typescript": "^5.3.0"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/example/parallel-stacks"
+    "url": "https://github.com/VitorRamos/parallel-call-stack-vscode.git"
   },
+  "bugs": {
+    "url": "https://github.com/VitorRamos/parallel-call-stack-vscode/issues"
+  },
+  "homepage": "https://github.com/VitorRamos/parallel-call-stack-vscode#readme",
   "license": "MIT"
 }
